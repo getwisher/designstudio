@@ -51,3 +51,4 @@ next-env.d.ts
 # рабочие файлы
 /screenshots
 /.studio-dev.log
+/.static-build
