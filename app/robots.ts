@@ -1,0 +1,10 @@
+import type { MetadataRoute } from "next";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3103";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: { userAgent: "*", allow: "/", disallow: ["/edit", "/api/"] },
+    sitemap: `${siteUrl}/sitemap.xml`,
+  };
+}

@@ -1,0 +1,288 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+/* ------------------------------------------------------------------
+   Токены ENTERIOR (DESIGN-SYSTEM.md v1.0). Цвета — в app/theme.css
+   (правит редактор /edit), здесь — шрифт, размеры, сетка, радиусы
+   и связка цветов с Tailwind.
+   ------------------------------------------------------------------ */
+
+:root {
+  /* боковое поле: 16 / 20 / 32 / 56px */
+  --gutter: 16px;
+  --header-h: 68px;
+}
+@media (min-width: 380px) {
+  :root { --gutter: 20px; }
+}
+@media (min-width: 768px) {
+  :root { --gutter: 32px; }
+}
+@media (min-width: 1200px) {
+  :root { --gutter: 56px; --header-h: 88px; }
+}
+
+@theme inline {
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-light: var(--surface-light);
+  --color-ink: var(--text);
+  --color-ink-muted: var(--text-muted);
+  --color-line: var(--border);
+  --color-control: var(--control-border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-dark: var(--dark);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+
+  --font-sans: var(--font-manrope), Arial, sans-serif;
+
+  /* 6 ступеней шрифта на весь сайт */
+  --text-display: clamp(2.5rem, 5.6vw, 5rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(1.875rem, 3.7vw, 3.25rem);
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.03em;
+  --text-heading: clamp(1.375rem, 2.1vw, 1.75rem);
+  --text-heading--line-height: 1.22;
+  --text-heading--letter-spacing: -0.015em;
+  --text-lead: clamp(1.1875rem, 1.5vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.62;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --radius-ui: 3px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: var(--header-h);
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--on-dark);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Контейнер: 1320px контента + поля */
+  .wrap {
+    width: 100%;
+    max-width: calc(1320px + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section-y {
+    padding-block: clamp(4rem, 9vw, 9rem);
+  }
+  /* Сетка 4 / 8 / 12 колонок */
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+  @media (min-width: 768px) {
+    .grid-12 {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .grid-12 {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 32px;
+    }
+  }
+  .eyebrow {
+    font-size: var(--text-small);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  /* Кнопки: 2–4px, без капсулы */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding-inline: 26px;
+    border-radius: var(--radius-ui);
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color 180ms var(--ease-soft),
+      border-color 180ms var(--ease-soft),
+      color 180ms var(--ease-soft),
+      transform 180ms var(--ease-soft);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+  .btn-secondary {
+    border: 1px solid var(--control-border);
+    color: var(--text);
+  }
+  .btn-secondary:hover {
+    background: var(--surface);
+  }
+  .btn-on-dark {
+    background: var(--on-dark);
+    color: var(--dark);
+  }
+  .btn-on-dark:hover {
+    background: var(--on-dark-muted);
+  }
+  .btn-ghost-dark {
+    border: 1px solid var(--on-dark-muted);
+    color: var(--on-dark);
+  }
+  .btn-ghost-dark:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+  /* Текстовая ссылка: подчёркивание растёт при hover/focus */
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    transition: text-decoration-color 180ms var(--ease-soft);
+  }
+  .link:hover,
+  .link:focus-visible {
+    text-decoration-color: currentColor;
+  }
+  .link svg {
+    transition: transform 180ms var(--ease-soft);
+  }
+  .link:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+/* Появление секций: 400ms, сдвиг 16px. Без JS (нет класса .js) всё видно сразу. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 420ms var(--ease-soft) var(--d, 0ms),
+    transform 420ms var(--ease-soft) var(--d, 0ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero: первый экран не ждёт JS */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.anim-fade {
+  animation: fade-up 450ms var(--ease-soft) var(--d, 0ms) both;
+}
+
+/* Заголовки: построчный подъём из-под маски (components/ui/Split.tsx) */
+.sl-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.sl-i {
+  display: inline-block;
+  will-change: transform;
+}
+@keyframes line-rise {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+[data-split="load"] .sl-i {
+  animation: line-rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Индикатор «помощник печатает» */
+@keyframes chat-dot {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+.chat-dot {
+  animation: chat-dot 1.2s ease-in-out calc(var(--i) * 160ms) infinite;
+}
+
+dialog::backdrop {
+  background: rgb(20 21 19 / 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
