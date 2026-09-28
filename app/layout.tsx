@@ -19,10 +19,11 @@ const description =
   "Дизайн-мастерская ENTERIOR: дизайн-проекты квартир, домов и коммерческих помещений, корпусная мебель на заказ, комплектация и авторский надзор. Курган и Тюмень.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  // только домен: Next сам добавляет basePath к путям картинок, иначе на подпапке он удваивается
+  metadataBase: new URL(new URL(siteUrl).origin),
   title,
   description,
-  alternates: { canonical: "/" },
+  alternates: { canonical: `${siteUrl}/` },
   openGraph: {
     title,
     description,
