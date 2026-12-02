@@ -52,3 +52,7 @@ next-env.d.ts
 /screenshots
 /.studio-dev.log
 /.static-build
+
+# рабочие материалы — не публикуем
+handover/
+screenshots/
